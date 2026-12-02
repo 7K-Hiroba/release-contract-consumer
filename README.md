@@ -1,6 +1,6 @@
 # Synthetic release contract consumer
 
-`7K-Hiroba/release-contract-consumer` is an isolated, private, non-production
+`7K-Hiroba/release-contract-consumer` is an isolated, public, non-production
 fixture for qualifying an exact immutable `7K-Hiroba/workflows` reusable
 release candidate through an external consumer call.
 
