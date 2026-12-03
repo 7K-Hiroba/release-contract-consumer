@@ -1,0 +1,5 @@
+version: 0.1.0
+channel: incubating
+type: platform-app
+description: Generic CI-only package for reusable contract qualification
+category: test

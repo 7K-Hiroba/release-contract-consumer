@@ -1,0 +1,28 @@
+{
+  "generator": {
+    "archiveCanonicalization": "inari.chart-archive.v1",
+    "command": "scripts/generate-chart-lifecycle.py --root <consumer> --chart <chart> --workflow-sha <immutable-R>",
+    "helmArchiveSha256": "ee88b3c851ae6466a3de507f7be73fe94d54cbf2987cbaa3d1a3832ea331f2cd",
+    "helmVersion": "3.17.3",
+    "scope": "external-consumer",
+    "sourceFileMtimes": "unix-epoch",
+    "workflowSha": "ed8f898708e9781ab406df54be20f4fd01eef416"
+  },
+  "packages": [
+    {
+      "chartVersion": "0.0.9",
+      "file": "previous.tgz",
+      "phase": "install",
+      "sha256": "sha256:9da5e4a91f6fa70560b676e8c9a032f74394f0767d162dd8b8df09a05fb00787",
+      "source": "tests/chart-lifecycle/contract-smoke/previous-chart"
+    },
+    {
+      "chartVersion": "0.1.0",
+      "file": "current.tgz",
+      "phase": "upgrade",
+      "sha256": "sha256:0f5306740426e0344d4fe47f2a2a7550ce426c6f0f068402dde6d3d7c37c8b67",
+      "source": "charts/contract-smoke"
+    }
+  ],
+  "schema": "inari.chart-lifecycle-fixture-provenance.v1"
+}

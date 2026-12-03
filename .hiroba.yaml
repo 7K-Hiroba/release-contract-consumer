@@ -1,0 +1,11 @@
+schema: inari.hiroba.app.v2
+app: release-contract-fixture
+archetype: non-stack
+trustTier: experimental
+components:
+  chartsRoot: charts
+  packagesRoot: packages
+  templatesRoot: templates
+smoke:
+  path: tests/smoke
+  targetComponent: charts/contract-smoke

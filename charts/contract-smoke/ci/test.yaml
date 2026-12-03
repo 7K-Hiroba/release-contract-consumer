@@ -1,0 +1,14 @@
+schema: inari.chart-test.v1
+dependencies: []
+install:
+  timeout: 5m
+  values:
+    - charts/contract-smoke/ci/kind-values.yaml
+upgrade:
+  previousPackage: tests/chart-lifecycle/contract-smoke/previous.tgz
+  currentPackage: tests/chart-lifecycle/contract-smoke/current.tgz
+  timeout: 5m
+  assertions: tests/chart-lifecycle/contract-smoke/assert.sh
+  generation:
+    previousSource: tests/chart-lifecycle/contract-smoke/previous-chart
+    provenance: tests/chart-lifecycle/contract-smoke/provenance.json
