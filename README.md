@@ -24,10 +24,9 @@ to this repository.
 
 ## Candidate preparation
 
-This branch prepares the unmerged producer draft candidate
-`da4f1cdb5069c709e61ee7df7b646e64a43c2918`, based on
-`5402252160db6fa514fb3e49f99ac26ea87d9ce9`. This is an exact candidate pin, not
-signed adoption or evidence that a contract run has occurred.
+This branch prepares the unmerged consumer fixture for actual producer final R
+`ed8f898708e9781ab406df54be20f4fd01eef416` (`v2.5.0`). This is an exact final-R
+pin, not signed adoption or evidence that a contract run has occurred.
 
 The generic `inari.hiroba.app.v2` fixture declares only chart, package, and
 artifact-bound smoke capabilities. Chart install/upgrade inputs are generated
@@ -35,10 +34,10 @@ reproducibly with the candidate-pinned Helm toolchain. No extension, UI,
 observability, template, stack, product, admission, or deployment component is
 present.
 
-`.github/workflows/contract.yml` is the candidate's authoritative rendered
-caller with two non-semantic `v2.4.0-draft` comments required by the producer's
-workflow-pin validator. Both reusable calls retain the literal full candidate
-SHA. There are no caller-authored component or version overrides.
+`.github/workflows/contract.yml` is final R's authoritative rendered caller with
+two non-semantic `v2.5.0` comments required by the producer's workflow-pin
+validator. Both reusable calls retain the literal full final-R SHA. There are no
+caller-authored component or version overrides.
 
 ## Access and remaining gates
 

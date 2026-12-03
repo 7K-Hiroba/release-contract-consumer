@@ -6,7 +6,7 @@
     "helmVersion": "3.17.3",
     "scope": "external-consumer",
     "sourceFileMtimes": "unix-epoch",
-    "workflowSha": "da4f1cdb5069c709e61ee7df7b646e64a43c2918"
+    "workflowSha": "ed8f898708e9781ab406df54be20f4fd01eef416"
   },
   "packages": [
     {
