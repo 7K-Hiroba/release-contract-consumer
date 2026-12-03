@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "contract-smoke.fullname" . }}
+  labels: {{ include "contract-smoke.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: contract-smoke
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  template:
+    metadata:
+      labels: {{ include "contract-smoke.labels" . | nindent 8 }}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+        fsGroup: 101
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: app
+{{ if .Values.image.digest }}
+          image: "{{ .Values.image.repository }}@{{ .Values.image.digest }}"
+{{ else }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+{{ end }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - {name: http, containerPort: 8080}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          readinessProbe:
+            httpGet: {path: /, port: http}
+            periodSeconds: 2
+            failureThreshold: 15
+          livenessProbe:
+            httpGet: {path: /, port: http}
+            periodSeconds: 10
+          resources: {{ .Values.resources | toYaml | nindent 12 }}
+          volumeMounts:
+            - {name: http-cache, mountPath: /var/cache/nginx}
+            - {name: http-run, mountPath: /var/run}
+            - {name: http-tmp, mountPath: /tmp}
+      volumes:
+        - {name: http-cache, emptyDir: {}}
+        - {name: http-run, emptyDir: {}}
+        - {name: http-tmp, emptyDir: {}}

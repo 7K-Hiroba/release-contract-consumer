@@ -1,0 +1,5 @@
+repoURL: oci://ghcr.io/7k-hiroba/release-contract-fixture/charts
+chart: contract-smoke
+namespace: contract-smoke
+channels:
+  incubating: 0.1.0

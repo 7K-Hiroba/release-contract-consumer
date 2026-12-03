@@ -22,11 +22,25 @@ to this repository.
 - Existing `workflows`, `monitoring`, and `argocd` repositories and their
   release state are out of scope.
 
-## Bootstrap state
+## Candidate preparation
 
-The initial `main` baseline intentionally contains no workflows and no producer
-reference. Fixture and caller changes remain gated until Coordination supplies
-the exact immutable producer draft SHA.
+This branch prepares the unmerged producer draft candidate
+`da4f1cdb5069c709e61ee7df7b646e64a43c2918`, based on
+`5402252160db6fa514fb3e49f99ac26ea87d9ce9`. This is an exact candidate pin, not
+signed adoption or evidence that a contract run has occurred.
+
+The generic `inari.hiroba.app.v2` fixture declares only chart, package, and
+artifact-bound smoke capabilities. Chart install/upgrade inputs are generated
+reproducibly with the candidate-pinned Helm toolchain. No extension, UI,
+observability, template, stack, product, admission, or deployment component is
+present.
+
+`.github/workflows/contract.yml` is the candidate's authoritative rendered
+caller with two non-semantic `v2.4.0-draft` comments required by the producer's
+workflow-pin validator. Both reusable calls retain the literal full candidate
+SHA. There are no caller-authored component or version overrides.
+
+## Access and remaining gates
 
 The existing release App is `5765894`
 (`7k-hiroba-release-automation`), installation `182107532`. Only this synthetic
@@ -35,3 +49,13 @@ be preserved. No new App, PAT, key rotation, or permission expansion is allowed.
 The App private key must be installed only by the owner through GitHub's secret
 UI or another approved write-only owner/lease path. Its value must never appear
 in source, logs, tickets, or agent output.
+
+The owner attests that org secret `HIROBA_RELEASE_PRIVATE_KEY` is visible to
+public repositories. Repository variable `HIROBA_RELEASE_APP_ID` remains
+`5765894`; only metadata was inspected. Existing public-safe rulesets and the
+`ci-publish` environment are unchanged.
+
+A future contract run still requires separate owner approval and a scoped App
+token that proves selected-repository access before any contract mutation. This
+preparation does not authorize workflow dispatch, Release-PR creation, registry
+publication, protected-environment approval, signing, or channel movement.
